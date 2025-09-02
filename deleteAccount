@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - VENTRO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #ff6b6b;
+        }
+
+        .warning-box h3 {
+            color: #d63031;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.3rem;
+        }
+
+        .warning-box h3::before {
+            content: "⚠️";
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .info-section {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+
+        .info-section h3 {
+            color: #2980b9;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .deletion-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .deletion-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .deletion-list li:last-child {
+            border-bottom: none;
+        }
+
+        .deletion-list li::before {
+            content: "🗑️";
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin: 25px 0;
+            padding: 20px;
+            background: #fff5f5;
+            border-radius: 10px;
+            border: 2px solid #ffebee;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 15px;
+            margin-top: 2px;
+            transform: scale(1.2);
+        }
+
+        .checkbox-group label {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #2c3e50;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-cancel {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        .btn-delete:hover:not(:disabled) {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-delete:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status-message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .status-success {
+            background: #d5ffe0;
+            color: #27ae60;
+            border: 2px solid #2ecc71;
+        }
+
+        .status-error {
+            background: #ffe0e0;
+            color: #e74c3c;
+            border: 2px solid #e74c3c;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Delete Account</h1>
+            <p>VENTRO Account Management</p>
+        </div>
+
+        <div class="content">
+            <div class="warning-box">
+                <h3>Permanent Action Warning</h3>
+                <p>Deleting your account is permanent and cannot be undone. All your data will be completely removed from our servers within 30 days.</p>
+            </div>
+
+            <div class="info-section">
+                <h3>What will be deleted:</h3>
+                <ul class="deletion-list">
+                    <li>Your profile and account information</li>
+                    <li>All app usage data and preferences</li>
+                    <li>Subscription history (active subscriptions will be cancelled)</li>
+                    <li>Any stored content or files</li>
+                    <li>Analytics and crash reports linked to your account</li>
+                </ul>
+            </div>
+
+            <div id="statusMessage" class="status-message"></div>
+            
+            <div class="loading" id="loadingSpinner">
+                <div class="loading-spinner"></div>
+                <p>Processing your request...</p>
+            </div>
+
+            <form id="deleteForm" novalidate>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your registered email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Current Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your current password">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmation">Type "DELETE MY ACCOUNT" to confirm</label>
+                    <input type="text" id="confirmation" name="confirmation" required placeholder="Type exactly: DELETE MY ACCOUNT">
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="understand" name="understand" required>
+                    <label for="understand">
+                        I understand that this action is permanent and irreversible. All my data will be deleted and cannot be recovered. Active subscriptions will be cancelled but billing is managed through Google Play.
+                    </label>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-cancel" onclick="window.history.back()">Cancel</button>
+                    <button type="submit" class="btn btn-delete" id="deleteBtn" disabled>Delete My Account</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="footer">
+            <p>Need help? Contact us at <strong>[your-email@domain.com]</strong></p>
+            <p>This action is governed by our Privacy Policy</p>
+        </div>
+    </div>
+
+    <script type="module">
+        // Firebase configuration (replace with your actual config)
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js';
+        import { getAuth, signInWithEmailAndPassword, deleteUser, reauthenticateWithCredential, EmailAuthProvider } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js';
+        import { getFirestore, doc, deleteDoc, collection, query, where, getDocs, writeBatch } from 'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js';
+
+        // TODO: Replace with your Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyBF9s4ibaqt5fRvjSkX5cAz3ODd8hOL8_A",
+            authDomain: "ventro-cc7a5.firebaseapp.com",
+            projectId: "ventro-cc7a5",
+            storageBucket: "ventro-cc7a5.firebasestorage.app",
+            messagingSenderId: "397894275267",
+            appId: "1:397894275267:android:174886f33d2efdd0449276"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Form elements
+        const form = document.getElementById('deleteForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmationInput = document.getElementById('confirmation');
+        const understandCheckbox = document.getElementById('understand');
+        const deleteBtn = document.getElementById('deleteBtn');
+        const statusMessage = document.getElementById('statusMessage');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+
+        // Validation function
+        function validateForm() {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            const confirmation = confirmationInput.value;
+            const understood = understandCheckbox.checked;
+
+            const isValid = email && 
+                           password && 
+                           confirmation === "DELETE MY ACCOUNT" && 
+                           understood;
+
+            deleteBtn.disabled = !isValid;
+            return isValid;
+        }
+
+        // Add event listeners for real-time validation
+        [emailInput, passwordInput, confirmationInput, understandCheckbox].forEach(element => {
+            element.addEventListener('input', validateForm);
+            element.addEventListener('change', validateForm);
+        });
+
+        // Show status message
+        function showStatus(message, isError = false) {
+            statusMessage.textContent = message;
+            statusMessage.className = `status-message ${isError ? 'status-error' : 'status-success'}`;
+            statusMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                statusMessage.style.display = 'none';
+            }, 5000);
+        }
+
+        // Show/hide loading
+        function setLoading(loading) {
+            loadingSpinner.style.display = loading ? 'block' : 'none';
+            form.style.display = loading ? 'none' : 'block';
+        }
+
+        // Delete user data from Firestore
+        async function deleteUserData(userId) {
+            try {
+                const batch = writeBatch(db);
+
+                // Define all collections that might contain user data
+                const userCollections = [
+                    'users',
+                    'userProfiles', 
+                    'userPreferences',
+                    'userSubscriptions',
+                    'userSessions',
+                    'userAnalytics'
+                ];
+
+                // Delete documents from each collection
+                for (const collectionName of userCollections) {
+                    const q = query(collection(db, collectionName), where('userId', '==', userId));
+                    const querySnapshot = await getDocs(q);
+                    
+                    querySnapshot.forEach((doc) => {
+                        batch.delete(doc.ref);
+                    });
+                }
+
+                // Also delete the main user document
+                const userDocRef = doc(db, 'users', userId);
+                batch.delete(userDocRef);
+
+                await batch.commit();
+                console.log('User data deleted from Firestore');
+            } catch (error) {
+                console.error('Error deleting user data:', error);
+                throw error;
+            }
+        }
+
+        // Handle form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                showStatus('Please fill all fields correctly', true);
+                return;
+            }
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            setLoading(true);
+
+            try {
+                // First, authenticate the user
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                // Create credential for reauthentication
+                const credential = EmailAuthProvider.credential(email, password);
+                
+                // Reauthenticate user (required for sensitive operations)
+                await reauthenticateWithCredential(user, credential);
+
+                // Delete user data from Firestore
+                await deleteUserData(user.uid);
+
+                // Delete the user account
+                await deleteUser(user);
+
+                setLoading(false);
+                showStatus('Account successfully deleted. You will be redirected shortly.');
+                
+                // Redirect after successful deletion
+                setTimeout(() => {
+                    window.location.href = '/'; // Redirect to home page
+                }, 3000);
+
+            } catch (error) {
+                setLoading(false);
+                let errorMessage = 'Failed to delete account. ';
+                
+                switch (error.code) {
+                    case 'auth/user-not-found':
+                        errorMessage += 'No account found with this email.';
+                        break;
+                    case 'auth/wrong-password':
+                        errorMessage += 'Incorrect password.';
+                        break;
+                    case 'auth/too-many-requests':
+                        errorMessage += 'Too many failed attempts. Please try again later.';
+                        break;
+                    case 'auth/requires-recent-login':
+                        errorMessage += 'Please log out and log back in before deleting your account.';
+                        break;
+                    default:
+                        errorMessage += 'Please try again or contact support.';
+                        console.error('Delete account error:', error);
+                }
+                
+                showStatus(errorMessage, true);
+            }
+        });
+
+        // Initial validation check
+        validateForm();
+    </script>
+</body>
+</html>
